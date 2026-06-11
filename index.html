@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cuenta Regresiva · Examen Estatal · Dra. Elizabeth Rodríguez Barea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0e0a1a 0%, #1e1230 40%, #2a1a3a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fondo con partículas suaves rosadas cálidas */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 15% 30%, rgba(255, 150, 170, 0.1) 1.5px, transparent 1.5px),
+                radial-gradient(circle at 85% 70%, rgba(255, 120, 150, 0.08) 2px, transparent 2px);
+            background-size: 55px 55px, 80px 80px;
+            pointer-events: none;
+        }
+
+        /* Contenedor principal vidrio con tono rosado cálido */
+        .glass-master {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(35, 22, 48, 0.7) 0%, rgba(28, 18, 42, 0.8) 100%);
+            backdrop-filter: blur(16px);
+            border-radius: 70px;
+            border: 1px solid rgba(255, 150, 180, 0.55);
+            box-shadow: 
+                0 35px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 170, 200, 0.2) inset,
+                0 0 25px rgba(255, 120, 150, 0.25);
+            padding: 2.5rem 2rem;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .glass-master:hover {
+            border-color: rgba(255, 140, 170, 0.8);
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 150, 180, 0.3) inset, 0 0 40px rgba(255, 100, 140, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Encabezado con Policlínico */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .policlinic-badge {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            background: rgba(255, 200, 210, 0.15);
+            padding: 8px 24px;
+            border-radius: 100px;
+            backdrop-filter: blur(4px);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(255, 150, 180, 0.4);
+        }
+
+        .policlinic-icon {
+            font-size: 1.4rem;
+        }
+
+        .policlinic-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #FFD0E2;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFD6E4 35%, #FFB8D0 70%, #FF9EBD 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 12px rgba(255, 100, 130, 0.35);
+            line-height: 1.2;
+        }
+
+        .doctor-name {
+            background: linear-gradient(135deg, #FFE0EC, #FFBDD6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            display: inline-block;
+        }
+
+        .sub-accent {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #f7c5da;
+            margin-top: 0.6rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(255, 150, 180, 0.6);
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        /* Tarjeta de fecha con estilo cálido */
+        .date-elegant {
+            background: rgba(45, 28, 60, 0.65);
+            border-radius: 100px;
+            padding: 0.7rem 2rem;
+            margin: 1rem auto 0.8rem auto;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 140, 170, 0.6);
+            box-shadow: 0 5px 15px rgba(255, 100, 130, 0.15);
+        }
+
+        .date-day {
+            color: #FFE0EE;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .date-time-badge {
+            background: rgba(255, 130, 160, 0.3);
+            padding: 5px 18px;
+            border-radius: 50px;
+            color: #FFD6E8;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Título de tiempo restante */
+        .time-remaining-title {
+            text-align: center;
+            margin: 1.8rem 0 0.8rem 0;
+        }
+        .time-remaining-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: rgba(255, 210, 225, 0.2);
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            color: #FFD0E2;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 140, 170, 0.4);
+        }
+
+        /* Cuadrícula del temporizador - estilo rosado vibrante pero cálido */
+        .countdown-luxury {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .time-card {
+            background: linear-gradient(145deg, rgba(40, 25, 55, 0.85), rgba(30, 18, 45, 0.9));
+            backdrop-filter: blur(12px);
+            border-radius: 55px;
+            padding: 1.3rem 1rem;
+            min-width: 130px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 140, 170, 0.55);
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .time-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 200, 215, 0.08), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .time-card:hover::before {
+            opacity: 1;
+        }
+
+        .time-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #FFB0C8;
+            box-shadow: 0 25px 35px -12px rgba(255, 80, 120, 0.35), inset 0 1px 0 rgba(255, 200, 220, 0.2);
+            background: linear-gradient(145deg, rgba(48, 30, 65, 0.92), rgba(38, 22, 55, 0.95));
+        }
+
+        .time-number {
+            font-size: 4.2rem;
+            font-weight: 800;
+            font-family: 'Inter', monospace;
+            background: linear-gradient(135deg, #FFF0F5, #FFD0E2, #FFB0CA);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 6px;
+            line-height: 1;
+            text-shadow: 0 2px 10px rgba(255, 100, 130, 0.3);
+        }
+
+        .time-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #FFD0E2;
+            margin-top: 12px;
+        }
+
+        /* Caja de inspiración con degradado rosado cálido */
+        .inspire-glow {
+            background: linear-gradient(115deg, rgba(58, 35, 75, 0.6), rgba(45, 25, 60, 0.7));
+            border-radius: 55px;
+            padding: 1.2rem 1.8rem;
+            margin: 1rem 0 1.2rem;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            border-left: 6px solid #FFA5C2;
+            border-right: 1px solid rgba(255, 140, 170, 0.4);
+            transition: all 0.2s;
+        }
+
+        .inspire-text-main {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FFE4F0;
+            letter-spacing: 0.2px;
+        }
+
+        .inspire-quote {
+            font-size: 0.85rem;
+            color: #F7C5DA;
+            margin-top: 8px;
+            font-style: italic;
+            display: block;
+            font-weight: 400;
+        }
+
+        /* Footer elegante con detalles rosados */
+        .footer-rosy {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 150, 180, 0.4);
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #EBC5D8;
+        }
+
+        /* Estado de evento completado - estilo premium */
+        .completed-premium {
+            background: rgba(70, 45, 90, 0.85);
+            border-radius: 60px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            border: 2px solid #FFA5C2;
+            box-shadow: 0 0 40px rgba(255, 100, 130, 0.35);
+            margin: 0.5rem 0;
+        }
+
+        .completed-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE5F0, #FFB8D0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Animaciones */
+        @keyframes softGlow {
+            0% { text-shadow: 0 0 5px rgba(255, 120, 150, 0.3); opacity: 0.95; }
+            100% { text-shadow: 0 0 18px rgba(255, 140, 170, 0.6); opacity: 1; }
+        }
+
+        .time-number {
+            animation: softGlow 2s infinite alternate ease-in-out;
+        }
+
+        .time-card:hover .time-number {
+            animation: none;
+        }
+
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-2px); }
+        }
+
+        .policlinic-badge {
+            animation: gentleFloat 3s infinite ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .glass-master {
+                padding: 1.5rem 1rem;
+            }
+            .time-number {
+                font-size: 2.6rem;
+                letter-spacing: 2px;
+            }
+            .time-card {
+                min-width: 85px;
+                padding: 1rem 0.4rem;
+            }
+            .main-title {
+                font-size: 1.7rem;
+            }
+            .countdown-luxury {
+                gap: 1rem;
+            }
+            .policlinic-text {
+                font-size: 0.7rem;
+            }
+            .time-remaining-label {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-master">
+    <div class="hero-section">
+        <!-- Policlínico René Avila Reyes -->
+        <div class="policlinic-badge">
+            <span class="policlinic-icon">🏥</span>
+            <span class="policlinic-text">POLICLÍNICO · RENÉ AVILA REYES</span>
+        </div>
+        
+        <h1 class="main-title">
+            Examen Estatal<br>
+            <span class="doctor-name">Dra. Elizabeth Rodríguez Barea</span>
+        </h1>
+        <div class="sub-accent">Defensa Doctoral · Excelencia y conocimiento al servicio de la salud</div>
+    </div>
+
+    <div style="text-align: center;">
+        <div class="date-elegant">
+            <span class="date-day">📅 Lunes, 22 de junio de 2026</span>
+            <span class="date-time-badge">⏰ 10:00 AM (hora local del dispositivo)</span>
+        </div>
+    </div>
+
+    <!-- Título "Tiempo Restante" -->
+    <div class="time-remaining-title">
+        <span class="time-remaining-label">⏳ TIEMPO RESTANTE ⌛</span>
+    </div>
+
+    <!-- Área dinámica del contador -->
+    <div id="dynamicTimerArea">
+        <div class="countdown-luxury" id="countdownContainer">
+            <div class="time-card">
+                <div class="time-number" id="daysNumber">00</div>
+                <div class="time-label">Días</div>
+            </div>
+            <div class="time-card">
+                <div class="time-number" id="hoursNumber">00</div>
+                <div class="time-label">Horas</div>
+            </div>
+            <div class="time-card">
+                <div class="time-number" id="minutesNumber">00</div>
+                <div class="time-label">Minutos</div>
+            </div>
+            <div class="time-card">
+                <div class="time-number" id="secondsNumber">00</div>
+                <div class="time-label">Segundos</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="inspire-glow" id="inspirationalMessage">
+        <div class="inspire-text-main">✨ Preparación, vocación y luz en cada paso hacia la defensa ✨</div>
+        <span class="inspire-quote">“El conocimiento médico transforma vidas · La Dra. Elizabeth marca la diferencia”</span>
+    </div>
+
+    <div class="footer-rosy">
+        <span>🏥 Policlínico René Avila Reyes</span>
+        <span>⏱️ Conteo en tiempo real (hora de tu dispositivo)</span>
+        <span>⭐ Apoyo incondicional a la futura Doctora</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Fecha exacta: Lunes 22 de junio de 2026 - 10:00:00 (hora local del navegador/dispositivo)
+        const EVENT_DATE = new Date(2026, 5, 22, 10, 0, 0); // año, mes(0-index=junio), día, hora, minuto, segundo
+        
+        if (isNaN(EVENT_DATE.getTime())) {
+            console.error("Fecha inválida");
+            location.reload();
+        }
+
+        // Elementos DOM
+        const daysSpan = document.getElementById('daysNumber');
+        const hoursSpan = document.getElementById('hoursNumber');
+        const minutesSpan = document.getElementById('minutesNumber');
+        const secondsSpan = document.getElementById('secondsNumber');
+        const countdownContainer = document.getElementById('countdownContainer');
+        const inspirationDiv = document.getElementById('inspirationalMessage');
+        
+        let eventFinished = false;
+        let intervalId = null;
+
+        // Mensajes motivacionales médicos / profesionales
+        function updateMotivation(daysLeft, totalSecondsLeft) {
+            if (!inspirationDiv) return;
+            if (eventFinished) {
+                inspirationDiv.innerHTML = `
+                    <div class="inspire-text-main">🏆 HOY ES EL GRAN DÍA · DEFENSA DOCTORAL EN CURSO 🏆</div>
+                    <span class="inspire-quote">“La medicina avanza gracias a mentes brillantes como la Dra. Elizabeth Rodríguez Barea”</span>
+                `;
+                return;
+            }
+            
+            if (totalSecondsLeft <= 0) {
+                inspirationDiv.innerHTML = `
+                    <div class="inspire-text-main">🎉 EL MOMENTO HA LLEGADO · EXAMEN ESTATAL EN DESARROLLO 🎉</div>
+                    <span class="inspire-quote">Honor, excelencia y compromiso con la salud · Éxito total</span>
+                `;
+                return;
+            }
+            
+            if (daysLeft === 0) {
+                inspirationDiv.innerHTML = `
+                    <div class="inspire-text-main">✨ ¡HOY! faltan horas para el examen estatal ✨</div>
+                    <span class="inspire-quote">Confianza absoluta, Dra. Elizabeth · La ciencia te respalda</span>
+                `;
+            } else if (daysLeft <= 7) {
+                inspirationDiv.innerHTML = `
+                    <div class="inspire-text-main">🌟 RECTA FINAL · SEMANA DEFINITIVA 🌟</div>
+                    <span class="inspire-quote">“Cada hora consolida el legado de una gran Doctora”</span>
+                `;
+            } else if (daysLeft <= 30) {
+                inspirationDiv.innerHTML = `
+                    <div class="inspire-text-main">📚 MES DECISIVO · PREPARACIÓN DE ALTO NIVEL MÉDICO 📚</div>
+                    <span class="inspire-quote">Disciplina, pasión y excelencia clínica: el sello de una Doctora</span>
+                `;
+            } else {
+                inspirationDiv.innerHTML = `
+                    <div class="inspire-text-main">⚕️ EL FUTURO DE LA MEDICINA SE CONSTRUYE HOY ⚕️</div>
+                    <span class="inspire-quote">Apoyamos a la futura Doctora en cada instante de esta cuenta regresiva</span>
+                `;
+            }
+        }
+        
+        // UI cuando el evento ya se completó
+        function showCompletedEventUI() {
+            if (eventFinished) return;
+            eventFinished = true;
+            if (countdownContainer) {
+                countdownContainer.innerHTML = `
+                    <div class="completed-premium" style="width:100%;">
+                        <div class="completed-title">🎓 EXAMEN ESTATAL EN CURSO 🎓</div>
+                        <div style="margin-top: 16px; font-size: 1.1rem; color: #FFD6E8; font-weight: 500;">
+                            La Dra. Elizabeth Rodríguez Barea está realizando su defensa doctoral.
+                        </div>
+                        <div style="margin-top: 12px; font-size: 0.85rem; color: #FFC2DA;">
+                            Un hito que transforma el conocimiento médico · Éxito absoluto
+                        </div>
+                        <div style="margin-top: 12px; font-size: 1.8rem;">🏥⭐</div>
+                    </div>
+                `;
+            }
+            if (inspirationDiv) {
+                inspirationDiv.innerHTML = `
+                    <div class="inspire-text-main">🏆 NUEVA DOCTORA EN CIENCIAS MÉDICAS · LOGRO ACADÉMICO 🏆</div>
+                    <span class="inspire-quote">Enhorabuena, Dra. Elizabeth Rodríguez Barea, orgullo del Policlínico René Avila Reyes</span>
+                `;
+            }
+            document.title = "🎓 Examen Estatal · Dra. Elizabeth Rodríguez Barea";
+        }
+
+        // Efecto visual al cambiar números
+        function addFlashEffect(element) {
+            if (!element) return;
+            element.style.transition = 'transform 0.1s ease, text-shadow 0.1s';
+            element.style.transform = 'scale(1.07)';
+            element.style.textShadow = '0 0 12px #FFA0C0';
+            setTimeout(() => {
+                if (element) {
+                    element.style.transform = '';
+                    element.style.textShadow = '';
+                }
+            }, 130);
+        }
+
+        // Actualización principal del conteo
+        function updateCountdown() {
+            const now = new Date();
+            const timeDiff = EVENT_DATE.getTime() - now.getTime();
+            
+            if (timeDiff <= 0) {
+                if (!eventFinished) {
+                    showCompletedEventUI();
+                }
+                if (intervalId) {
+                    clearInterval(intervalId);
+                    intervalId = null;
+                }
+                return;
+            }
+            
+            if (eventFinished && timeDiff > 0) {
+                location.reload();
+                return;
+            }
+            
+            const totalSecondsRemaining = Math.floor(timeDiff / 1000);
+            const days = Math.floor(totalSecondsRemaining / 86400);
+            const hours = Math.floor((totalSecondsRemaining % 86400) / 3600);
+            const minutes = Math.floor((totalSecondsRemaining % 3600) / 60);
+            const seconds = totalSecondsRemaining % 60;
+            
+            const daysStr = days.toString().padStart(2, '0');
+            const hoursStr = hours.toString().padStart(2, '0');
+            const minutesStr = minutes.toString().padStart(2, '0');
+            const secondsStr = seconds.toString().padStart(2, '0');
+            
+            if (daysSpan) {
+                if (daysSpan.textContent !== daysStr) addFlashEffect(daysSpan);
+                daysSpan.textContent = daysStr;
+            }
+            if (hoursSpan) {
+                if (hoursSpan.textContent !== hoursStr) addFlashEffect(hoursSpan);
+                hoursSpan.textContent = hoursStr;
+            }
+            if (minutesSpan) {
+                if (minutesSpan.textContent !== minutesStr) addFlashEffect(minutesSpan);
+                minutesSpan.textContent = minutesStr;
+            }
+            if (secondsSpan) {
+                if (secondsSpan.textContent !== secondsStr) addFlashEffect(secondsSpan);
+                secondsSpan.textContent = secondsStr;
+            }
+            
+            updateMotivation(days, totalSecondsRemaining);
+            
+            // Actualizar título con el tiempo restante
+            document.title = `⏳ ${daysStr}d ${hoursStr}h ${minutesStr}m ${secondsStr}s · Examen Dra. Elizabeth`;
+        }
+        
+        const initialDiff = EVENT_DATE.getTime() - new Date().getTime();
+        if (initialDiff <= 0) {
+            showCompletedEventUI();
+        } else {
+            updateCountdown();
+            intervalId = setInterval(() => {
+                if (eventFinished) {
+                    if (intervalId) clearInterval(intervalId);
+                    return;
+                }
+                updateCountdown();
+                if (EVENT_DATE.getTime() - new Date().getTime() <= 0 && !eventFinished) {
+                    showCompletedEventUI();
+                    if (intervalId) clearInterval(intervalId);
+                    intervalId = null;
+                }
+            }, 1000);
+        }
+        
+        // Sincronización al cambiar de pestaña
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                if (!eventFinished && EVENT_DATE.getTime() - new Date().getTime() <= 0) {
+                    showCompletedEventUI();
+                    if (intervalId) clearInterval(intervalId);
+                    intervalId = null;
+                } else if (!eventFinished && !intervalId) {
+                    intervalId = setInterval(() => {
+                        if (eventFinished) {
+                            if (intervalId) clearInterval(intervalId);
+                            return;
+                        }
+                        updateCountdown();
+                        if (EVENT_DATE.getTime() - new Date().getTime() <= 0 && !eventFinished) {
+                            showCompletedEventUI();
+                            if (intervalId) clearInterval(intervalId);
+                            intervalId = null;
+                        }
+                    }, 1000);
+                } else {
+                    updateCountdown();
+                }
+            }
+        });
+        
+        window.addEventListener('beforeunload', function() {
+            if (intervalId) clearInterval(intervalId);
+        });
+    })();
+</script>
+</body>
+</html>
