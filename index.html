@@ -24,7 +24,6 @@
             overflow-x: hidden;
         }
 
-        /* Fondo con partículas suaves rosadas cálidas */
         body::before {
             content: "";
             position: fixed;
@@ -39,18 +38,14 @@
             pointer-events: none;
         }
 
-        /* Contenedor principal vidrio con tono rosado cálido */
         .glass-master {
             max-width: 1000px;
             width: 100%;
-            background: linear-gradient(135deg, rgba(35, 22, 48, 0.7) 0%, rgba(28, 18, 42, 0.8) 100%);
+            background: linear-gradient(135deg, rgba(35, 22, 48, 0.75) 0%, rgba(28, 18, 42, 0.85) 100%);
             backdrop-filter: blur(16px);
             border-radius: 70px;
             border: 1px solid rgba(255, 150, 180, 0.55);
-            box-shadow: 
-                0 35px 60px rgba(0, 0, 0, 0.5),
-                0 0 0 1px rgba(255, 170, 200, 0.2) inset,
-                0 0 25px rgba(255, 120, 150, 0.25);
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 170, 200, 0.2) inset, 0 0 25px rgba(255, 120, 150, 0.25);
             padding: 2.5rem 2rem;
             transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
         }
@@ -61,7 +56,6 @@
             transform: translateY(-3px);
         }
 
-        /* Encabezado con Policlínico */
         .hero-section {
             text-align: center;
             margin-bottom: 1.5rem;
@@ -84,7 +78,7 @@
         }
 
         .policlinic-icon {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
         }
 
         .policlinic-text {
@@ -127,12 +121,11 @@
             padding-bottom: 6px;
         }
 
-        /* Tarjeta de fecha con estilo cálido */
         .date-elegant {
             background: rgba(45, 28, 60, 0.65);
             border-radius: 100px;
             padding: 0.7rem 2rem;
-            margin: 1rem auto 0.8rem auto;
+            margin: 1.2rem auto 0.8rem auto;
             display: inline-flex;
             align-items: baseline;
             gap: 1rem;
@@ -159,7 +152,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Título de tiempo restante */
         .time-remaining-title {
             text-align: center;
             margin: 1.8rem 0 0.8rem 0;
@@ -178,7 +170,6 @@
             border: 1px solid rgba(255, 140, 170, 0.4);
         }
 
-        /* Cuadrícula del temporizador - estilo rosado vibrante pero cálido */
         .countdown-luxury {
             display: flex;
             flex-wrap: wrap;
@@ -246,7 +237,6 @@
             margin-top: 12px;
         }
 
-        /* Caja de inspiración con degradado rosado cálido */
         .inspire-glow {
             background: linear-gradient(115deg, rgba(58, 35, 75, 0.6), rgba(45, 25, 60, 0.7));
             border-radius: 55px;
@@ -275,7 +265,6 @@
             font-weight: 400;
         }
 
-        /* Footer elegante con detalles rosados */
         .footer-rosy {
             display: flex;
             justify-content: center;
@@ -289,7 +278,6 @@
             color: #EBC5D8;
         }
 
-        /* Estado de evento completado - estilo premium */
         .completed-premium {
             background: rgba(70, 45, 90, 0.85);
             border-radius: 60px;
@@ -310,7 +298,6 @@
             color: transparent;
         }
 
-        /* Animaciones */
         @keyframes softGlow {
             0% { text-shadow: 0 0 5px rgba(255, 120, 150, 0.3); opacity: 0.95; }
             100% { text-shadow: 0 0 18px rgba(255, 140, 170, 0.6); opacity: 1; }
@@ -333,7 +320,6 @@
             animation: gentleFloat 3s infinite ease-in-out;
         }
 
-        /* Responsive */
         @media (max-width: 640px) {
             .glass-master {
                 padding: 1.5rem 1rem;
@@ -365,7 +351,6 @@
 
 <div class="glass-master">
     <div class="hero-section">
-        <!-- Policlínico René Avila Reyes -->
         <div class="policlinic-badge">
             <span class="policlinic-icon">🏥</span>
             <span class="policlinic-text">POLICLÍNICO · RENÉ AVILA REYES</span>
@@ -381,16 +366,14 @@
     <div style="text-align: center;">
         <div class="date-elegant">
             <span class="date-day">📅 Lunes, 22 de junio de 2026</span>
-            <span class="date-time-badge">⏰ 10:00 AM (hora local del dispositivo)</span>
+            <span class="date-time-badge">⏰ 08:00 AM</span>
         </div>
     </div>
 
-    <!-- Título "Tiempo Restante" -->
     <div class="time-remaining-title">
         <span class="time-remaining-label">⏳ TIEMPO RESTANTE ⌛</span>
     </div>
 
-    <!-- Área dinámica del contador -->
     <div id="dynamicTimerArea">
         <div class="countdown-luxury" id="countdownContainer">
             <div class="time-card">
@@ -419,22 +402,16 @@
 
     <div class="footer-rosy">
         <span>🏥 Policlínico René Avila Reyes</span>
-        <span>⏱️ Conteo en tiempo real (hora de tu dispositivo)</span>
+        <span>⏱️ Conteo en tiempo real</span>
         <span>⭐ Apoyo incondicional a la futura Doctora</span>
     </div>
 </div>
 
 <script>
     (function() {
-        // Fecha exacta: Lunes 22 de junio de 2026 - 10:00:00 (hora local del navegador/dispositivo)
-        const EVENT_DATE = new Date(2026, 5, 22, 10, 0, 0); // año, mes(0-index=junio), día, hora, minuto, segundo
+        // Fecha objetivo: Lunes 22 de Junio de 2026 - 08:00:00 (hora LOCAL del dispositivo)
+        const TARGET_DATE = new Date(2026, 5, 22, 8, 0, 0);
         
-        if (isNaN(EVENT_DATE.getTime())) {
-            console.error("Fecha inválida");
-            location.reload();
-        }
-
-        // Elementos DOM
         const daysSpan = document.getElementById('daysNumber');
         const hoursSpan = document.getElementById('hoursNumber');
         const minutesSpan = document.getElementById('minutesNumber');
@@ -445,7 +422,6 @@
         let eventFinished = false;
         let intervalId = null;
 
-        // Mensajes motivacionales médicos / profesionales
         function updateMotivation(daysLeft, totalSecondsLeft) {
             if (!inspirationDiv) return;
             if (eventFinished) {
@@ -455,7 +431,6 @@
                 `;
                 return;
             }
-            
             if (totalSecondsLeft <= 0) {
                 inspirationDiv.innerHTML = `
                     <div class="inspire-text-main">🎉 EL MOMENTO HA LLEGADO · EXAMEN ESTATAL EN DESARROLLO 🎉</div>
@@ -463,7 +438,6 @@
                 `;
                 return;
             }
-            
             if (daysLeft === 0) {
                 inspirationDiv.innerHTML = `
                     <div class="inspire-text-main">✨ ¡HOY! faltan horas para el examen estatal ✨</div>
@@ -487,7 +461,6 @@
             }
         }
         
-        // UI cuando el evento ya se completó
         function showCompletedEventUI() {
             if (eventFinished) return;
             eventFinished = true;
@@ -514,7 +487,6 @@
             document.title = "🎓 Examen Estatal · Dra. Elizabeth Rodríguez Barea";
         }
 
-        // Efecto visual al cambiar números
         function addFlashEffect(element) {
             if (!element) return;
             element.style.transition = 'transform 0.1s ease, text-shadow 0.1s';
@@ -528,19 +500,14 @@
             }, 130);
         }
 
-        // Actualización principal del conteo
         function updateCountdown() {
             const now = new Date();
-            const timeDiff = EVENT_DATE.getTime() - now.getTime();
+            const timeDiff = TARGET_DATE.getTime() - now.getTime();
             
             if (timeDiff <= 0) {
-                if (!eventFinished) {
-                    showCompletedEventUI();
-                }
-                if (intervalId) {
-                    clearInterval(intervalId);
-                    intervalId = null;
-                }
+                if (!eventFinished) showCompletedEventUI();
+                if (intervalId) clearInterval(intervalId);
+                intervalId = null;
                 return;
             }
             
@@ -578,12 +545,10 @@
             }
             
             updateMotivation(days, totalSecondsRemaining);
-            
-            // Actualizar título con el tiempo restante
             document.title = `⏳ ${daysStr}d ${hoursStr}h ${minutesStr}m ${secondsStr}s · Examen Dra. Elizabeth`;
         }
         
-        const initialDiff = EVENT_DATE.getTime() - new Date().getTime();
+        const initialDiff = TARGET_DATE.getTime() - new Date().getTime();
         if (initialDiff <= 0) {
             showCompletedEventUI();
         } else {
@@ -594,7 +559,7 @@
                     return;
                 }
                 updateCountdown();
-                if (EVENT_DATE.getTime() - new Date().getTime() <= 0 && !eventFinished) {
+                if (TARGET_DATE.getTime() - new Date().getTime() <= 0 && !eventFinished) {
                     showCompletedEventUI();
                     if (intervalId) clearInterval(intervalId);
                     intervalId = null;
@@ -602,21 +567,20 @@
             }, 1000);
         }
         
-        // Sincronización al cambiar de pestaña
         document.addEventListener('visibilitychange', function() {
             if (!document.hidden) {
-                if (!eventFinished && EVENT_DATE.getTime() - new Date().getTime() <= 0) {
+                if (!eventFinished && TARGET_DATE.getTime() - new Date().getTime() <= 0) {
                     showCompletedEventUI();
                     if (intervalId) clearInterval(intervalId);
                     intervalId = null;
-                } else if (!eventFinished && !intervalId) {
+                } else if (!eventFinished && !intervalId && (TARGET_DATE.getTime() - new Date().getTime() > 0)) {
                     intervalId = setInterval(() => {
                         if (eventFinished) {
                             if (intervalId) clearInterval(intervalId);
                             return;
                         }
                         updateCountdown();
-                        if (EVENT_DATE.getTime() - new Date().getTime() <= 0 && !eventFinished) {
+                        if (TARGET_DATE.getTime() - new Date().getTime() <= 0 && !eventFinished) {
                             showCompletedEventUI();
                             if (intervalId) clearInterval(intervalId);
                             intervalId = null;
