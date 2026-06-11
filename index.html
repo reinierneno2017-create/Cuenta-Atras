@@ -24,7 +24,7 @@
             overflow-x: hidden;
         }
 
-        /* === PARTÍCULAS FLOTANTES MÉDICAS === */
+        /* PARTÍCULAS FLOTANTES MÉDICAS */
         .floating-particle {
             position: fixed;
             pointer-events: none;
@@ -52,7 +52,6 @@
             }
         }
 
-        /* Diferentes duraciones para variedad */
         .floating-particle:nth-child(odd) { animation-duration: 22s; animation-delay: -5s; }
         .floating-particle:nth-child(3n) { animation-duration: 15s; animation-delay: -2s; font-size: 1.5rem; opacity: 0.2; }
         .floating-particle:nth-child(5n+2) { animation-duration: 28s; animation-delay: -8s; font-size: 1rem; }
@@ -78,7 +77,6 @@
             transform: translateY(-3px);
         }
 
-        /* Header con foto y título lado a lado */
         .hero-flex {
             display: flex;
             align-items: center;
@@ -93,7 +91,6 @@
             flex: 2;
         }
 
-        /* Foto de la Dra. - marco circular elegante */
         .doctor-photo-container {
             flex-shrink: 0;
             text-align: center;
@@ -126,7 +123,6 @@
             border: 2px solid rgba(255, 255, 255, 0.3);
         }
 
-        /* Si la imagen no carga, mostrar ícono de respaldo */
         .doctor-photo-error {
             display: flex;
             align-items: center;
@@ -293,7 +289,6 @@
             margin-top: 8px;
         }
 
-        /* Frase del día - diseño especial */
         .inspire-glow {
             background: linear-gradient(115deg, rgba(58, 35, 75, 0.7), rgba(45, 25, 60, 0.8));
             border-radius: 50px;
@@ -372,7 +367,6 @@
 </head>
 <body>
 
-<!-- PARTÍCULAS FLOTANTES MÉDICAS (símbolos suaves) -->
 <div id="particlesContainer"></div>
 
 <div class="glass-master">
@@ -391,9 +385,7 @@
         
         <div class="doctor-photo-container">
             <div class="doctor-photo-frame">
-                <div id="doctorPhotoWrapper" class="doctor-photo">
-                    <!-- Aquí se cargará la foto Dra.jpg desde el repositorio -->
-                </div>
+                <div id="doctorPhotoWrapper" class="doctor-photo"></div>
             </div>
         </div>
     </div>
@@ -418,7 +410,6 @@
         </div>
     </div>
 
-    <!-- Frase del día dinámica -->
     <div class="inspire-glow" id="dailyMessageContainer">
         <div class="inspire-text-main" id="dailyPhrase">✨ Preparación y excelencia ✨</div>
         <span class="inspire-quote" id="dailyQuote">Cada día es un paso más cerca del éxito</span>
@@ -433,9 +424,7 @@
 
 <script>
     (function() {
-        // ========================
-        // 1. PARTÍCULAS FLOTANTES MÉDICAS
-        // ========================
+        // PARTÍCULAS FLOTANTES MÉDICAS
         const medicalSymbols = ['✚', '⚕️', '🫀', '💊', '🏥', '🩺', '❤️‍🩹', '🧬', '🌡️'];
         const particlesContainer = document.getElementById('particlesContainer');
         const PARTICLE_COUNT = 35;
@@ -456,9 +445,7 @@
             particlesContainer.appendChild(particle);
         }
 
-        // ========================
-        // 2. CARGA DE LA FOTO (Dra.jpg)
-        // ========================
+        // CARGA DE LA FOTO (Dra.jpg)
         const photoWrapper = document.getElementById('doctorPhotoWrapper');
         const img = document.createElement('img');
         img.src = 'Dra.jpg';
@@ -469,7 +456,6 @@
         img.style.borderRadius = '50%';
         
         img.onerror = function() {
-            // Si no se encuentra la foto, mostrar un ícono elegante de respaldo
             photoWrapper.innerHTML = '<div class="doctor-photo-error">👩‍⚕️</div>';
         };
         
@@ -478,7 +464,6 @@
             photoWrapper.appendChild(img);
         };
         
-        // Si ya está en caché, intentar cargar
         if (img.complete) {
             if (img.naturalWidth === 0) {
                 photoWrapper.innerHTML = '<div class="doctor-photo-error">👩‍⚕️</div>';
@@ -489,9 +474,7 @@
             photoWrapper.appendChild(img);
         }
 
-        // ========================
-        // 3. CONTADOR REGRESIVO (22 junio 2026 08:00 AM hora local del dispositivo)
-        // ========================
+        // CONTADOR REGRESIVO (22 junio 2026 08:00 AM hora local)
         const TARGET_DATE = new Date(2026, 5, 22, 8, 0, 0);
         
         const daysSpan = document.getElementById('daysNumber');
@@ -505,20 +488,18 @@
         let eventFinished = false;
         let intervalId = null;
 
-        // ========================
-        // 4. FRASES DEL DÍA (inspiración médica y motivacional)
-        // ========================
+        // FRASES DEL DÍA (corregido: RECTA FINAL)
         const frasesPorRango = {
             lejano: {
                 titulo: "🌅 CAMINO CON FIRMEZA",
                 cita: "El esfuerzo de hoy es el éxito del mañana. Cada día cuenta."
             },
             mes: {
-                titulo: "📖 RECTA FINA · UN MES PARA LA DEFENSA",
+                titulo: "📖 RECTA FINAL · UN MES PARA LA DEFENSA",
                 cita: "La constancia y la pasión te llevarán a la cima, Dra. Elizabeth."
             },
             semana: {
-                titulo: "⚡ SEMANA DEFINITIVA · MÁS CERCA QUE NUNCA",
+                titulo: "⚡ RECTA FINAL · SEMANA DEFINITIVA",
                 cita: "La excelencia se forja en los detalles finales. ¡Confía en ti!"
             },
             diaCero: {
@@ -575,7 +556,6 @@
                     </div>
                 `;
             }
-            // Actualizar también frase del día
             if (dailyPhraseSpan) dailyPhraseSpan.innerHTML = frasesPorRango.eventoIniciado.titulo;
             if (dailyQuoteSpan) dailyQuoteSpan.innerHTML = frasesPorRango.eventoIniciado.cita;
             document.title = "🎓 Examen Estatal · Dra. Elizabeth Rodríguez Barea";
@@ -638,7 +618,6 @@
                 secondsSpan.textContent = secondsStr;
             }
             
-            // Actualizar frase del día según proximidad
             updateDailyMessage(days, totalSecondsRemaining);
             document.title = `⏳ ${daysStr}d ${hoursStr}h ${minutesStr}m · Examen Dra. Elizabeth`;
         }
@@ -662,7 +641,6 @@
             }, 1000);
         }
         
-        // Refrescar al recuperar visibilidad
         document.addEventListener('visibilitychange', function() {
             if (!document.hidden) {
                 if (!eventFinished && TARGET_DATE.getTime() - new Date().getTime() <= 0) {
